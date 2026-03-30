@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Quest - Level Up Your Body</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #00ff88;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .title {
+            font-size: 3em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ff88, #00ccff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 20px #00ff88);
+            }
+            to {
+                filter: drop-shadow(0 0 30px #00ccff);
+            }
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+        }
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 900;
+            color: #00ff88;
+        }
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+        .awakening {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+        .workout-area {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #00ff88;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(15px);
+        }
+        .challenge-display {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .challenge-title {
+            font-size: 2.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: #ff6b6b;
+        }
+        .challenge-desc {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00ccff);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+            position: relative;
+        }
+        .progress-fill::after {
+            content: attr(data-progress) "%";
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 700;
+            color: #000;
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 15px 30px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.6);
+        }
+        .btn-danger {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+        }
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        .timer {
+            font-size: 3em;
+            font-weight: 900;
+            color: #ff6b6b;
+            text-align: center;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.8);
+        }
+        .history {
+            max-height: 200px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .history-item {
+            padding: 8px;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+            font-size: 0.9em;
+        }
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        .level-up {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #ffd93d, #ff6b6b);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 2em;
+            font-weight: 900;
+            box-shadow: 0 0 50px rgba(255, 217, 61, 0.8);
+            z-index: 1000;
+            display: none;
+            animation: levelUpPulse 1s ease-in-out infinite;
+        }
+        @keyframes levelUpPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2em;
+            }
+            .challenge-title {
+                font-size: 2em;
+            }
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Fitness Quest</h1>
+            <p>Conquer Your Body • Level Up • Awaken</p>
+        </div>
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="level">1</div>
+                <div class="stat-label">Level</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="xp">0</div>
+                <div class="stat-label">XP</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="streak">0</div>
+                <div class="stat-label">Streak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value awakening" id="awakening">None</div>
+                <div class="stat-label">Awakening</div>
+            </div>
+        </div>
+        <div class="workout-area">
+            <div class="challenge-display">
+                <div class="challenge-title" id="challengeTitle">Warm-up Challenge</div>
+                <div class="challenge-desc" id="challengeDesc">Get ready to begin your fitness journey!</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" data-progress="0"></div>
+                </div>
+                <div class="timer" id="timer">--:--</div>
+            </div>
+            <div class="controls">
+                <button class="btn btn-primary" id="startBtn">Start Challenge</button>
+                <button class="btn btn-danger" id="skipBtn" disabled>Skip (Lose 50 XP)</button>
+                <button class="btn btn-primary" id="claimBtn" disabled>Claim Rewards</button>
+            </div>
+            <div class="history" id="history"></div>
+        </div>
+    </div>
+    <div class="level-up" id="levelUpModal">
+        <div>LEVEL UP!</div>
+        <div id="levelUpText">You've reached a new level!</div>
+    </div>
+    <script>
+        class FitnessQuest {
+            constructor() {
+                this.level = parseInt(localStorage.getItem('level')) || 1;
+                this.xp = parseInt(localStorage.getItem('xp')) || 0;
+                this.streak = parseInt(localStorage.getItem('streak')) || 0;
+                this.history = JSON.parse(localStorage.getItem('history')) || [];
+                this.isWorkingOut = false;
+                this.challengeStartTime = 0;
+                this.requiredReps = 0;
+                this.challengeType = '';
+                this.timerInterval = null;
+                this.awakenings = {
+                    20: 'First Awakening: Iron Will',
+                    40: 'Second Awakening: Beast Mode',
+                    60: 'Third Awakening: Titan Strength',
+                    80: 'Fourth Awakening: Godlike Power',
+                    100: 'Fifth Awakening: Legend Status'
+                };
+                this.init();
+            }
+            init() {
+                this.updateDisplay();
+                this.bindEvents();
+                this.generateChallenge();
+            }
+            bindEvents() {
+                document.getElementById('startBtn').addEventListener('click', () => this.startChallenge());
+                document.getElementById('skipBtn').addEventListener('click', () => this.skipChallenge());
+                document.getElementById('claimBtn').addEventListener('click', () => this.claimRewards());
+            }
+            updateDisplay() {
+                document.getElementById('level').textContent = this.level;
+                document.getElementById('xp').textContent = this.xp;
+                document.getElementById('streak').textContent = this.streak;
+                const awakeningLevel = Math.floor(this.level / 20) * 20;
+                const awakening = this.awakenings[awakeningLevel] || 'None';
+                document.getElementById('awakening').textContent = awakening;
+                const xpForNextLevel = this.getXpForNextLevel();
+                const progress = Math.floor((this.xp / xpForNextLevel) * 100);
+                const progressFill = document.getElementById('progressFill');
+                progressFill.style.width = progress + '%';
+                progressFill.dataset.progress = progress;
+                this.updateHistory();
+            }
+            getXpForNextLevel() {
+                return Math.floor(100 * Math.pow(1.4, this.level - 1));
+            }
+            generateChallenge() {
+                const difficultyMultiplier = Math.pow(1.3, Math.floor((this.level - 1) / 5));
+                const exercises = [
+                    { name: 'Push-ups', base: 10 },
+                    { name: 'Squats', base: 15 },
+                    { name: 'Burpees', base: 8 },
+                    { name: 'Plank (seconds)', base: 30 },
+                    { name: 'Mountain Climbers (per leg)', base: 20 },
+                    { name: 'Lunges (per leg)', base: 12 },
+                    { name: 'Jumping Jacks', base: 40 },
+                    { name: 'Wall Sit (seconds)', base: 45 },
+                    { name: 'Crunches', base: 25 },
+                    { name: 'High Knees (per leg)', base: 30 }
+                ];
+                const exercise = exercises[Math.floor(Math.random() * exercises.length)];
+                this.challengeType = exercise.name;
+                this.requiredReps = Math.max(5, Math.floor(exercise.base * difficultyMultiplier));
+                const title = `Level ${this.level} Challenge`;
+                const desc = `${this.requiredReps} ${exercise.name} ${this.getChallengeAdjective()}`;
+                document.getElementById('challengeTitle').textContent = title;
+                document.getElementById('challengeDesc').textContent = desc;
+            }
+            getChallengeAdjective() {
+                const adjectives = [
+                    'NOW!', 'CRUSH IT!', 'UNLEASH!', 'DOMINATE!', 'CONQUER!', 'BRUTAL', 'INSANE', 'EPIC', 'LEGENDARY', 'TITANIC'
+                ];
+                return adjectives[Math.floor(Math.random() * adjectives.length)];
+            }
+            startChallenge() {
+                this.isWorkingOut = true;
+                this.challengeStartTime = Date.now();
+                this.streak++;
+                document.getElementById('startBtn').disabled = true;
+                document.getElementById('skipBtn').disabled = false;
+                document.getElementById('claimBtn').disabled = false;
+                this.updateTimer();
+                this.timerInterval = setInterval(() => this.updateTimer(), 1000);
+                this.saveProgress();
+            }
+            updateTimer() {
+                if (!this.isWorkingOut) return;
+                const elapsed = Math.floor((Date.now() - this.challengeStartTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('timer').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+            skipChallenge() {
+                this.endChallenge(false);
+                this.xp = Math.max(0, this.xp - 50);
+                this.streak = 0;
+                this.addToHistory('❌ Challenge skipped (-50 XP)');
+                this.saveProgress();
+            }
+            claimRewards() {
+                this.endChallenge(true);
+                const streakBonus = this.streak > 5 ? 1.5 : 1;
+                const xpReward = Math.floor(this.requiredReps * 1.5 * streakBonus);
+                this.xp += xpReward;
+                this.addToHistory(`✅ ${this.challengeType}: +${xpReward} XP`);
+                this.checkLevelUp();
+                this.saveProgress();
+            }
+            endChallenge(success) {
+                this.isWorkingOut = false;
+                if (this.timerInterval) {
+                    clearInterval(this.timerInterval);
+                }
+                document.getElementById('timer').textContent = '--:--';
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('skipBtn').disabled = true;
+                document.getElementById('claimBtn').disabled = true;
+                this.generateChallenge();
+            }
+            checkLevelUp() {
+                const xpForNextLevel = this.getXpForNextLevel();
+                if (this.xp >= xpForNextLevel) {
+                    this.level++;
+                    this.xp -= xpForNextLevel;
+                    this.updateDisplay();
+                    this.showLevelUp();
+                    const awakeningLevel = Math.floor(this.level / 20) * 20;
+                    if (this.awakenings[awakeningLevel] && (this.level % 20 === 0)) {
+                        this.celebrateAwakening(awakeningLevel);
+                    }
+                }
+            }
+            showLevelUp() {
+                const modal = document.getElementById('levelUpModal');
+                const awakeningProgress = Math.floor(((this.level - 1) % 20 + 1) / 20 * 100);
+                document.getElementById('levelUpText').textContent = `Level ${this.level} Unlocked! Awakening Progress: ${awakeningProgress}%`;
+                modal.style.display = 'block';
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 3000);
+            }
+            celebrateAwakening(level) {
+                const modal = document.getElementById('levelUpModal');
+                modal.innerHTML = `<div style="font-size: 2.5em; margin-bottom: 20px;">🔥 AWAKENING UNLOCKED! 🔥</div><div style="font-size: 1.8em;">${this.awakenings[level]}</div><div style="font-size: 1.2em; margin-top: 15px;">Your power has evolved!</div>`;
+                modal.style.background = 'linear-gradient(45deg, #ffd93d, #ff6b6b, #4ecdc4)';
+                modal.style.display = 'block';
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    modal.innerHTML = `<div>LEVEL UP!</div><div id="levelUpText">You've reached a new level!</div>`;
+                }, 5000);
+            }
+            addToHistory(item) {
+                const timestamp = new Date().toLocaleTimeString();
+                this.history.push(`[${timestamp}] ${item}`);
+                if (this.history.length > 20) {
+                    this.history.shift();
+                }
+                this.updateHistory();
+            }
+            updateHistory() {
+                const historyEl = document.getElementById('history');
+                historyEl.innerHTML = this.history.slice(-5).map(item => `<div class="history-item">${item}</div>`).join('');
+            }
+            saveProgress() {
+                localStorage.setItem('level', this.level);
+                localStorage.setItem('xp', this.xp);
+                localStorage.setItem('streak', this.streak);
+                localStorage.setItem('history', JSON.stringify(this.history));
+            }
+        }
+        const game = new FitnessQuest();
+    </script>
+</body>
+</html>
